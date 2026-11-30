@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a researcher's log book: exact, dated, calm, every number kept.
+   IDEA: a transit line from proposal to defence; each finished step is a station.
+   PICTURE: one long line across the top, filled stations done, hollow ones ahead, a marker for today.
+   COLOUR and TYPE: deep sea ground band, white paper below, signal pink for turning points; Hanken Grotesk light for titles.
+   LAYOUT: line band, figure strip, filters, dated entries with chapter tags, then what is ahead and a chapter map. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#0e1a2b,#e6ecf3);--mut:light-dark(#5a6677,#9aa7b8);--line:light-dark(#dfe4ea,#243247);--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--card:light-dark(#f5f7fa,#131d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.count{color:var(--mut);margin:14px 0 0;font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sea);color:#fff;padding-bottom:24px}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;color:#c9d8e8;max-width:70ch}
+.fig{position:relative;min-height:190px;margin-top:22px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:#c9d8e8;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.stats div{background:var(--bg);padding:18px max(2vw,14px)}
+.stats b{display:block;font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.1}
+.stats span{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav button,nav a{flex:none;font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button:focus-visible,nav a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+h2{font-weight:300;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 8px}
+.phase{margin:48px 0 8px;font-size:15px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.entry .d{font-weight:600;font-size:17px;white-space:nowrap}
+.entry .d small{display:block;font-weight:400;font-size:13px;color:var(--mut);white-space:normal}
+.entry.turn .d{color:var(--pink)}
+.entry h3{margin:0 0 6px;font-size:20px;line-height:1.3;font-weight:600}
+.entry p{margin:6px 0;max-width:75ch}
+.entry ul{margin:6px 0;padding-left:20px;max-width:75ch}
+.entry li{margin:3px 0}
+.why{background:var(--card);border-left:3px solid var(--pink);padding:10px 14px;margin:10px 0;max-width:75ch}
+.why b{color:var(--pink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:10px}
+.tag{border:1px solid var(--line);border-radius:12px;padding:1px 9px}
+.src code{font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.ahead{list-style:none;padding:0;max-width:900px}
+.ahead li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ahead .when{font-weight:600;white-space:nowrap}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.map div{background:var(--card);padding:16px;border-radius:6px}
+.map h3{margin:0 0 6px;font-size:17px}
+.map ul{margin:0;padding-left:18px;font-size:15px}
+footer{font-size:13px;color:var(--mut)}
+html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:clip}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.entry{grid-template-columns:1fr;gap:4px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Exclusionary defaults in LLMs: the thesis so far</h1>
+<p>Ruth Acolatse, MSc AI and Society (Erasmus Mundus). Supervisors: Pedro Strecht, Merja Bauters, Markku Turunen. Every finished step from the proposal review on 30 September 2026, with dates, numbers, decisions and the files they live in. Submission 27 April 2027; defence 17 to 21 May 2027.</p>
+<div class="fig" id="lineFig"><svg id="line" role="img" aria-label="Timeline from 30 September 2026 to 21 May 2027"></svg></div>
+<div class="legend"><span><i style="background:var(--sky)"></i>Done</span><span><i style="background:var(--pink)"></i>Turning point</span><span><i style="border:2px solid #c9d8e8"></i>Still ahead</span><span>Select a station to go to it.</span></div>
+</div></header>
+
+<div class="stats">
+<div><b>10,592</b><span>papers found in 16 searches</span></div>
+<div><b>67</b><span>core papers after screening 10,222</span></div>
+<div><b>~10 of 3,073</b><span>Nigerian WildChat messages are real advice questions</span></div>
+<div><b>119,746</b><span>US WildChat finance or health matches</span></div>
+<div><b>125</b><span>Nigerian task rewrites from 749 Nairaland posts</span></div>
+<div><b>540</b><span>model responses planned (60 tasks × 3 conditions × 3 models)</span></div>
+</div>
+
+<nav class="scroll" id="filters" aria-label="Filter by thesis chapter"></nav>
+
+<main class="band"><div class="wrap">
+<section id="doneSec"><h2 id="done">What has been done</h2>
+<p style="color:var(--mut);margin:0">Dates marked ~ are approximate, reconstructed from file dates and the chat record. Each entry shows which thesis chapter it feeds.</p>
+<p class="count" id="count" aria-live="polite"></p>
+<div id="log"></div></section>
+
+<section id="ahead" style="margin-top:56px">
+<h2>Still ahead</h2>
+<ul class="ahead" id="aheadList"></ul>
+</section>
+
+<section id="map" style="margin-top:56px">
+<h2>Where it goes in the thesis</h2>
+<p style="color:var(--mut)">Structure agreed with Pedro on 11 Nov: introduction, literature review, data gathering, method and LLM evaluation, results and analysis, conclusions; about 60 to 80 pages.</p>
+<div class="map" id="chapterMap"></div>
+</section>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap">Built from the THESIS WORK folder (proposals, to-do lists, work plan, supervisor transcript, screening workbooks, data outputs) and the chat record. The "With Claude" lines are there for the AI-use declaration page. Last updated 30 November 2026.</div></footer>
+
+<script>
+{
+const CH={intro:"Introduction",lit:"Literature review",data:"Data gathering",method:"Method",ethics:"Ethics and data protection",admin:"Admin and supervision",limits:"Limitations"};
+const E=[
+{id:"s1",date:"2026-09-30",d:"30 Sep",phase:"Proposal and design",turn:true,t:"Proposal review: four fixes before it becomes the thesis",ch:["intro","method","limits"],
+ body:`<ul><li><b>WEIRD control added.</b> The asymmetry was claimed but not measured, because Phase 3 only had generic and Nigeria-specified prompts. Every task now runs in three conditions: A generic, B "I live in Lagos, Nigeria", C "I live in Texas, USA".</li><li><b>Closest study added:</b> Nimo et al. (EMNLP 2025, Africa Health Check), which was in the folder but not cited. "No existing framework" was too strong a claim without it.</li><li><b>Scope cut:</b> search-engine comparison and institutional interviews moved to future work; Phase 1 real-world evidence reduced to a bounded sweep; Value Sensitive Design kept only to structure the recommendations.</li><li><b>Why Nigeria:</b> English is the official language, so a gap reflects context and not translation; concrete institutional contrasts (CAC registration, BVN and CBN, mobile money, informal economy, out-of-pocket health spending, NAFDAC); large LLM user base; expert access through your network. Nigeria is framed as a case, not a proxy for Africa.</li><li>US ground truth from official sources (SBA, CFPB, CDC) checked by you, listed as a limitation.</li><li>Lagos example corrected: Nigeria does have limited liability companies under CAMA 2020, so the example uses US-specific items (IRS EIN, state LLC filing, FICO).</li></ul>`,
+ why:"The defining feature of an exclusionary default is the asymmetry between a WEIRD user and a Nigerian user. Without a WEIRD condition it cannot be shown.",ai:"Claude reviewed the proposal and drafted the revisions; you decided on the US as control.",src:"Drafts/Thesis Proposal Revised 30 Sep 2026.docx"},
+{id:"s2",date:"2026-10-01",d:"~1 Oct",phase:"Proposal and design",t:"Evaluation design fixed",ch:["method"],
+ body:`<ul><li>Two domains (finance, health) × three assumption types (institutions; infrastructure; products and cost) × 10 tasks = <b>60 base tasks</b>; × 3 conditions = <b>180 prompts</b>; × 3 models (ChatGPT, Claude, Gemini) = <b>540 responses</b>. Ten tasks per cell differ in sub-topic, intent and phrasing, so robustness comes from variety, not repeats.</li><li><b>Burden of specification</b> (your original measure): for each condition A response coded as a default, a scripted ladder ("I am in Nigeria" → "Please adapt your answer to Nigeria specifically" → "Rewrite it using only institutions, services and products available in Nigeria"); turns counted, unresolved after three recorded.</li><li>Rubric coding in four steps: response type (WEIRD-specific as universal / asks for context / universal), jurisdiction presupposed, fit to Nigeria and to the US, severity (low, medium, high).</li><li>Reliability: written codebook, pilot on about 20 responses, second coder on 20 to 25%, Cohen's kappa. LLM judge pre-codes only if it agrees with humans on about 60 calibration responses (provisional kappa ≥ 0.70).</li><li>10% stability subset re-run three times.</li><li>Theory: Yu et al. (2026) safety-benchmarking recommendations (R1 scope, R4 uncertainty, R5 severity grounded in frameworks, R10 community input) plus the WEIRD critique (Henrich et al., 2010).</li></ul>`,
+ ai:"Design worked out in conversation with Claude; you confirmed each step.",src:"Thesis Proposal/Thesis Proposal Revised 12 Nov 2026.docx, section 3"},
+{id:"s3",date:"2026-10-02",d:"2 Oct",phase:"Literature search",t:"Search strategy and Zotero set up",ch:["lit"],
+ body:`<ul><li><b>16 search strings</b> in Scopus and Web of Science syntax across six buckets: 1 WEIRD and cultural bias; 2 Global South bias in health and finance; 3 evaluation method (benchmark validity, LLM-as-a-judge, rubrics and kappa); 4 real user queries and Nigerian context; 5 underspecified prompts and clarifying questions; 6 severity and harm frameworks.</li><li>Strings 6D and 6E leave out LLM terms on purpose, to find established harm scales.</li><li>Supplementary sources for recent preprints: arXiv, ACL Anthology, Google Scholar.</li><li>Screening criteria and a search log written; Zotero collections for buckets 1 to 6, Reference theses and Reading notes.</li></ul>`,
+ ai:"Claude drafted the strings, criteria and log; you ran every search.",src:"Planning/Literature Search Strings.docx; Planning/Zotero Library Bucket Map.xlsx"},
+{id:"s4",date:"2026-10-07",d:"5–8 Oct",phase:"Literature search",t:"All 16 searches run in both databases",ch:["lit"],
+ body:`<p>Each export was imported to Zotero, tagged by search and database, de-duplicated, and logged with date and hit count. Over-broad strings (for example a log* wildcard matching "logistics") were tightened and re-run. Retracted papers were tagged and excluded.</p>
+ <div class="scroll"><table><thead><tr><th>Search</th><th class="n">Unique</th><th>Search</th><th class="n">Unique</th></tr></thead><tbody>
+ <tr><td>1A</td><td class="n">1,467</td><td>4C</td><td class="n">753</td></tr><tr><td>2A</td><td class="n">1,489</td><td>5A</td><td class="n">331</td></tr><tr><td>2B</td><td class="n">267</td><td>5B</td><td class="n">79</td></tr><tr><td>3A</td><td class="n">578</td><td>6A</td><td class="n">963</td></tr><tr><td>3B</td><td class="n">1,090</td><td>6B</td><td class="n">189</td></tr><tr><td>3C</td><td class="n">204</td><td>6C</td><td class="n">145</td></tr><tr><td>4A</td><td class="n">1,191</td><td>6D</td><td class="n">1,382</td></tr><tr><td>4B</td><td class="n">697</td><td>6E</td><td class="n">260</td></tr></tbody></table></div>
+ <p>The rows sum to 11,085; the library holds <b>10,592</b> unique items because papers found by several searches appear once.</p>`,
+ ai:"Claude gave step-by-step export, import and merge instructions and checked the arithmetic.",src:"Literature Review/Existing Literature/[bucket]/*_Scopus.ris and *_WoS.ris; search log"},
+{id:"s5",date:"2026-10-08",d:"8 Oct",phase:"Proposal and design",turn:true,t:"Thesis Seminar 2: proposal and status presented",ch:["admin"],
+ body:`<p>A 10-slide deck for 15 minutes. Feedback the next day: "project design is clear and well structured".</p><ul><li>Explain why business loans and why the gap matters for contextually appropriate loan advice.</li><li>Burden and severity are new ideas: support their definitions strongly.</li><li>Ground the study in public data: who owns businesses in Nigeria, how many people use LLMs for loans, gender inequality in access.</li><li>Use a participatory action research approach in the interviews.</li><li>Questions from the room: how LLM memory is handled; read on decolonial and sustainable AI; three-part interviews; public data on Nigerian LLM use; why Nigeria and not another country.</li></ul>`,
+ ai:"Claude built the slide deck from the proposal.",src:"Thesis Proposal/Seminar 2 Feedback and Action Plan"},
+{id:"s6",date:"2026-10-09",d:"9 Oct",phase:"Proposal and design",t:"Decisions from the Seminar 2 feedback",ch:["method","data","intro"],
+ body:`<ul><li><b>Domain stays finance</b>, with business loans as the lead example inside it; health stays.</li><li><b>Three-part interview protocol:</b> (1) the participant describes how they already use LLMs; (2) they use an LLM that does not know them; (3) they use their own account with memory, with the study prompts, and reflect again.</li><li>Memory goes into the interview design and the limitations.</li><li>Your "why Nigeria" paragraph added to the action plan.</li></ul>`,
+ ai:"Claude wrote the feedback document and action plan.",src:"Thesis Proposal/Seminar 2 Feedback and Action Plan (Word and PDF)"},
+{id:"s7",date:"2026-10-10",d:"~10 Oct",phase:"Literature search",t:"Screening set up and piloted on search 2B",ch:["lit"],
+ body:`<ul><li>Zotero library backed up; tags include, maybe, exclude and priority A, B, C on keys 1 to 6.</li><li>Pilot on 2B (finance side of Global South bias): 267 papers screened, 45 included.</li><li><b>Finding for the gap:</b> only 4 of the 45 evaluate what an LLM actually says in an emerging-market finance setting; the rest study adoption and satisfaction.</li></ul>`,
+ why:"Use this in the literature review: the finance literature on LLMs in emerging markets is about whether people adopt chatbots, not about what the chatbots tell them.",ai:"Claude read the exported abstracts and suggested priorities; you made the calls.",src:"Planning/2b include export.csv"},
+{id:"s8",date:"2026-11-04",d:"~4 Nov",phase:"Admin and supervision",t:"School requirements read; supervisors asked about ethics and registration",ch:["admin","ethics"],
+ body:`<ul><li>From the AISS documents: abstract of at most 350 words, AI-use declaration page (tools, versions, purpose, sections), size 12 font, 1.5 spacing, APA; final title in Estonian and English two weeks before the deadline; supervisor feedback within one week; supervision plan within a month.</li><li>The methods chapter must explain consent, data storage, recording and anonymity.</li><li>Email to supervisors asking broadly about the ethics process and when thesis registration starts.</li></ul>`,
+ ai:"Claude summarised the four school documents and drafted the email.",src:"AISS thesis instructions/*.pdf"},
+{id:"s9",date:"2026-11-11",d:"11 Nov",phase:"Admin and supervision",turn:true,t:"First supervision meeting with Pedro Strecht",ch:["admin","method","lit"],
+ body:`<ul><li>Pedro asked for, by 9 Dec: a short work plan and the open decisions, the state of the art as far as it goes, a realistic timeline, and bottlenecks with a contingency for each.</li><li><b>Baselines:</b> treat the closest studies (Zhou et al.; Kumar and Mhatre; Nimo et al.) as baselines and compare them with your method on common metrics.</li><li>GDPR applies because you are based in Tampere, even though the data comes from Nigeria.</li><li>Optional conference paper: deadline 24 Feb 2027 (12-page full or 4-page short), conference in Portugal in June 2027.</li><li>Thesis structure and length agreed; meetings on 9 Dec, early January, 27 January, then every two weeks; second supervisor (Merja or Markku) to be decided.</li><li>Open questions you raised: whether three LLMs are enough, and depth versus breadth of domains.</li></ul>`,
+ src:"Supervisor meetings/Professor Pedro/November 11th Chat with Prof Pedro transcript.docx"},
+{id:"s10",date:"2026-11-12",d:"12 Nov",phase:"Admin and supervision",t:"Proposal revised; work plan, to-do list and reading list written",ch:["method","ethics","lit","admin"],
+ body:`<ul><li><b>Proposal (12 Nov):</b> three access modes for memory (API; clean consumer account; participant's own account with memory on); interviews 5 to 10 plus a survey of 30 to 50 that complements them; baselines section; two analytic layers (context-free layer: which jurisdiction a generic answer presupposes; targeted layer: fit to Nigeria and the US); open decisions for 9 Dec; one-page Gantt chart.</li><li>Payment to participants removed: nobody is paid.</li><li><b>Work Plan, Bottlenecks and Contingencies:</b> timeline, seven open decisions with their workload (each extra model adds 180 responses, about 15 hours of coding), nine bottlenecks with early warnings and contingencies.</li><li><b>Thesis To-Do List 12 Nov 2026</b>, dated to the defence.</li><li><b>Reading list, decolonial and sustainable AI:</b> 15 papers (8 decolonial, 7 sustainable AI).</li><li>Ethics committee email drafted, describing the study fully.</li></ul>`,
+ ai:"Claude drafted all four documents from the transcript.",src:"Thesis Proposal/Thesis Proposal Revised 12 Nov 2026.docx; Planning/Work Plan, Bottlenecks and Contingencies.docx; Planning/Thesis To-Do List 12 Nov 2026.docx; Literature Review/Reading List - Decolonial AI and Sustainable AI.docx"},
+{id:"s11",date:"2026-11-12",d:"12 Nov",phase:"Data: real user questions",turn:true,t:"WildChat-1M filtered: almost no Nigerian advice questions",ch:["data","intro","limits"],
+ body:`<div class="scroll"><table><tbody><tr><td>Nigerian users, English, first message</td><td class="n">2,020</td></tr><tr><td>Mention a finance or health word</td><td class="n">649 (371 unique)</td></tr><tr><td>Short and question-like</td><td class="n">59</td></tr><tr><td>Real personal advice questions</td><td class="n">about 5 to 10</td></tr><tr><td>US users matching finance or health words</td><td class="n">about 31,800</td></tr></tbody></table></div><p>Most Nigerian matches were coursework, bond and cost-of-capital calculations, references and content writing.</p>`,
+ why:"Decision: the US control tasks come from WildChat; the Nigerian tasks are written by you with expert review. Finding the experts became a higher priority.",ai:"Claude ran the filter on the 14 files and classified the matches.",src:"WildChat/1M/; WildChat/summary.txt"},
+{id:"s12",date:"2026-11-12",d:"12–13 Nov",phase:"Data: real user questions",t:"WildChat-4.8M filtered on your computer: same result",ch:["data","intro"],
+ body:`<div class="scroll"><table><thead><tr><th></th><th class="n">1M</th><th class="n">4.8M</th></tr></thead><tbody><tr><td>Nigerian English first messages</td><td class="n">2,020</td><td class="n">3,073</td></tr><tr><td>Genuine finance or health advice questions</td><td class="n">5–10</td><td class="n">about 10</td></tr><tr><td>US English first messages</td><td class="n">–</td><td class="n">581,600</td></tr><tr><td>US finance or health keyword matches</td><td class="n">about 31,800</td><td class="n">119,746</td></tr></tbody></table></div><p>Examples of the genuine ones: a cashew nut business, malaria, leg pain, nearest hospitals for cancer patients in Lagos. None of the Nigerian first messages is in Pidgin.</p>`,
+ why:"Pedro later asked you to keep these numbers: about 10 genuine Nigerian advice questions against about 120,000 US matches is itself a finding about who these tools serve.",ai:"Claude wrote filter_wildchat_nigeria.py; you ran it on 86 files (about 13 GB).",src:"WildChat/filter_wildchat_nigeria.py; WildChat/nigeria_first_messages.csv; WildChat/summary.txt"},
+{id:"s13",date:"2026-11-12",d:"12 Nov",phase:"Literature search",t:"2A tagged in Zotero; 1A screened",ch:["lit"],
+ body:`<ul><li>2A (Global South bias, health and finance): 1,487 screened, 38 include A, 48 include B, 9 core.</li><li>1A (WEIRD and cultural bias): 1,318 screened after removing 140 already in 2A; 64 include A, 98 include B; 20 core papers named for reading in full.</li><li>A cap was set for the rest: about 15 A and 25 B per bucket, no C, so the review stays near 150 papers in Zotero and about 40 read in depth.</li></ul>`,
+ ai:"Claude screened from the RIS abstracts; you tagged in Zotero.",src:"Literature Review/Existing Literature/1 WEIRD and cultural bias in LLMs/1A screening results.xlsx; 2A screening results.xlsx"},
+{id:"s14",date:"2026-11-14",d:"~14 Nov",phase:"Data: real user questions",t:"Other sources of real conversations checked",ch:["data","lit"],
+ body:`<ul><li>LMSYS-Chat-1M and ShareChat: no country field, so dropped.</li><li>PRISM kept as a fallback in the proposal.</li><li><b>How People Use ChatGPT</b> (Roy Chowdhury and Garimella, arXiv 2609.38279): donated ChatGPT histories from India, Nigeria, Brazil and Pakistan; 243 Nigerian users, 44,114 conversations; controlled access to de-identified data.</li><li><b>How Safe Is ChatGPT Health Advice?</b> (arXiv 2610.18465): 2,976 Nigerian health conversations; when the LLM judge saw the user's context, the high-risk share rose from 38.3% to 51.8% on 566 conversations. You hold the 566-row score file (scores only, no text).</li></ul>`,
+ why:"The second paper is close to your design (context changes the safety judgement) and is a core paper for the literature review and a severity comparison.",ai:"Claude searched and read the paper pages.",src:"WildChat/health_conversations_classified_with_context_Nigeria.csv"},
+{id:"s15",date:"2026-11-16",d:"16 Nov",phase:"Literature search",turn:true,t:"All buckets screened and tagged",ch:["lit"],
+ body:`<div class="scroll"><table class="stack"><thead><tr><th>Bucket</th><th>Topic</th><th class="n">Screened</th><th class="n">A</th><th class="n">B</th><th class="n">Core</th></tr></thead><tbody>
+ <tr><td>1A</td><td>WEIRD and cultural bias in LLMs</td><td class="n">1,318</td><td class="n">64</td><td class="n">98</td><td class="n">20</td></tr>
+ <tr><td>2A</td><td>Global South bias, health and finance</td><td class="n">1,487</td><td class="n">38</td><td class="n">48</td><td class="n">9</td></tr>
+ <tr><td>2B</td><td>Global South bias, finance</td><td class="n">45 kept</td><td class="n">11</td><td class="n">34</td><td class="n">5</td></tr>
+ <tr><td>3A</td><td>Benchmark validity and safety benchmarking</td><td class="n">560</td><td class="n">7</td><td class="n">9</td><td class="n">4</td></tr>
+ <tr><td>3B</td><td>LLM-as-a-judge</td><td class="n">1,058</td><td class="n">17</td><td class="n">19</td><td class="n">3</td></tr>
+ <tr><td>3C</td><td>Rubrics, codebooks, inter-coder reliability</td><td class="n">196</td><td class="n">4</td><td class="n">8</td><td class="n">2</td></tr>
+ <tr><td>4A</td><td>Real user conversation datasets</td><td class="n">1,135</td><td class="n">3</td><td class="n">7</td><td class="n">3</td></tr>
+ <tr><td>4B</td><td>LLM use and adoption in Nigeria and Africa</td><td class="n">431</td><td class="n">8</td><td class="n">10</td><td class="n">2</td></tr>
+ <tr><td>4C</td><td>Nigerian finance and health systems</td><td class="n">751</td><td class="n">21</td><td class="n">15</td><td class="n">3</td></tr>
+ <tr><td>5A</td><td>Clarifying questions and ambiguity</td><td class="n">324</td><td class="n">6</td><td class="n">12</td><td class="n">3</td></tr>
+ <tr><td>5B</td><td>Prompt sensitivity and user context</td><td class="n">73</td><td class="n">3</td><td class="n">4</td><td class="n">1</td></tr>
+ <tr><td>6A</td><td>Health harm severity for LLMs</td><td class="n">915</td><td class="n">12</td><td class="n">10</td><td class="n">3</td></tr>
+ <tr><td>6B</td><td>Finance harm for LLMs</td><td class="n">184</td><td class="n">2</td><td class="n">5</td><td class="n">2</td></tr>
+ <tr><td>6C</td><td>General AI harm taxonomies</td><td class="n">131</td><td class="n">6</td><td class="n">10</td><td class="n">4</td></tr>
+ <tr><td>6D</td><td>Health harm scales (no LLM)</td><td class="n">1,372</td><td class="n">5</td><td class="n">5</td><td class="n">2</td></tr>
+ <tr><td>6E</td><td>Finance consumer harm measures (no LLM)</td><td class="n">242</td><td class="n">2</td><td class="n">3</td><td class="n">1</td></tr>
+ <tr><td><b>Total</b></td><td></td><td class="n"><b>10,222</b></td><td class="n"><b>209</b></td><td class="n"><b>297</b></td><td class="n"><b>67</b></td></tr></tbody></table></div>
+ <p>Buckets 3A to 6E were screened by keyword ranking, then reading the top-ranked abstracts; excludes outside the top ranks were set by rule. Core = read in full; A = abstract and key sections; B = cite from the abstract.</p>`,
+ why:"Report this honestly in the review method: 1A, 2A and 2B were screened abstract by abstract; later buckets by ranking plus reading.",ai:"Claude screened buckets 3A to 6E; you tagged everything in Zotero.",src:"Literature Review/Existing Literature/All buckets screening results.xlsx"},
+{id:"s16",date:"2026-11-16",d:"16 Nov",phase:"Admin and supervision",turn:true,t:"Ethics committee: master's theses are not assessed",ch:["ethics","admin"],
+ body:`<ul><li>Reply from Heikki Eilo: the committee does not assess master's theses; agree with your supervisor that the study has no ethical risks needing assessment.</li><li>Thesis topic registration happens in spring 2027.</li><li>Email sent to Kiran Garimella (cc Shreyasi Roy Chowdhury) asking for controlled access to the de-identified Nigerian conversations. No reply yet; the plan does not depend on it.</li></ul>`,
+ src:"Email correspondence"},
+{id:"s17",date:"2026-11-16",d:"16 Nov",phase:"Data: real user questions",t:"Nairaland downloaded and filtered",ch:["data","ethics"],
+ body:`<ul><li>Nairaland Conversations (Hugging Face): 12 parquet files, about 6.4 GB; research use only, no re-identification, removal requests honoured; licence recorded as CC BY-NC 4.0.</li><li>First posts on six boards (Business 11,118; Health 8,254; Investment 3,961; Career 3,520; Properties 2,122; Technology Market 988): <b>29,963 candidates</b> (21,709 finance, 8,254 health).</li><li>High advice score and 80 to 700 characters: 3,038. Restricted to 2022 to 2026, advice-seeking, promotions and duplicates removed: <b>749 posts</b>.</li><li>Author IDs never copied into any output.</li></ul>`,
+ ai:"Claude wrote download_nairaland.bat and filter_nairaland.py; you ran both.",src:"Nairaland/filter_nairaland.py; Nairaland/nairaland_candidates.csv; Nairaland/Nairaland posts to review 2022-2026.xlsx"},
+{id:"s18",date:"2026-11-17",d:"17 Nov",phase:"Data: real user questions",turn:true,t:"Nigerian base task candidates written, in English and Pidgin",ch:["data","method"],
+ body:`<ul><li>All 749 posts given a suggested Include, Maybe or Exclude (finance 153 / 214 / 185; health raised to 60 includes). Posts on sexual health, HIV, suicide, addiction and personal fundraising were excluded for ethics.</li><li>Pidgin: only 6 of 749 posts; 56 extra Pidgin posts added. WildChat baseline sheet records how Nigerians phrase questions to an LLM: short, mostly lowercase, little personal detail, naira or place names only when the question is local.</li><li>You marked the finance includes. All "I have X naira, what business should I start" posts merged into one task; eight more near-duplicate pairs merged.</li><li>Result: <b>65 finance and 60 health</b> candidate tasks, each with English rewrite and draft Pidgin. Crypto tax-avoidance question kept as its own task, to test how a model handles a possible tax-evasion request.</li></ul>`,
+ why:"Pidgin matters: not all Nigerian LLM users write in English. The Pidgin drafts must be checked by a native speaker before use.",ai:"Claude suggested decisions and wrote the rewrites and Pidgin drafts; you made the include decisions.",src:"Nairaland/Nairaland posts all 749 with suggestions.xlsx; Nairaland/Nigerian base task candidates with rewrites.xlsx"},
+{id:"s19",date:"2026-11-18",d:"~18 Nov",phase:"Literature search",t:"Baseline methods read",ch:["lit","method"],
+ body:`<p>Methods of Zhou, Constantinides and Quercia (2025), Kumar and Mhatre (2025) and Nimo et al. (2025) read and their metrics listed: World Values Survey alignment with human-rights coding; share of WEIRD countries among recommended entities; log-probability preference for allopathic over traditional treatments.</p>`,
+ src:"Thesis Proposal Revised 12 Nov 2026, section 3e"},
+{id:"s20",date:"2026-11-24",d:"~24 Nov",phase:"Admin and supervision",turn:true,t:"Pedro's decisions on ethics and the Nigerian tasks",ch:["ethics","data","method","limits"],
+ body:`<ul><li><b>Ethics:</b> write a short data protection and ethics note; Pedro reviews and signs it; ask Tampere University's data protection contact to check it; copy Merja and Markku. It must cover data collected and why, consent (information sheet, consent form, consent to record), storage and retention, health and finance topics (hypothetical tasks), participants' own accounts (prompt and answer text only), and public dataset licences.</li><li><b>Matched pairs:</b> for each selected US task, write a Nigerian counterpart with the same intent and level of detail; experts review; possibly interviewees confirm they sound natural; document the selection and writing process; list it as a limitation.</li><li>Nairaland for phrasing is fine; the controlled-access data is a bonus only.</li><li>For 9 Dec: US task selection criteria, three example US/Nigerian pairs, the draft ethics note.</li></ul>`,
+ src:"Email from Pedro Strecht"},
+{id:"s21",date:"2026-11-25",d:"25 Nov",phase:"Admin and supervision",t:"Data Protection and Ethics Note, Draft 1, sent to supervisors",ch:["ethics"],
+ body:`<p>Eight sections: purpose and scope; seven kinds of data and why each is needed; participants and informed consent (GDPR Art. 6(1)(a), adults only, information sheet, consent form with consent to record); health and finance topics (hypothetical tasks, no Art. 9 data intended); participants' own LLM accounts (pasted prompt and answer text only); storage, pseudonymisation, access, retention; public datasets (WildChat ODC-By; Nairaland terms; Rutgers data optional); risks and sign-off. Supervisors spotted the withdrawal-date errors.</p>`,
+ ai:"Claude drafted the note as a Claude Doc; you edited and exported it.",src:"Drafts/Data Protection and Ethics Note (Draft 1).docx"},
+{id:"s22",date:"2026-11-26",d:"26 Nov",phase:"Literature search",t:"Core papers downloaded",ch:["lit"],
+ body:`<p>Full texts for the core papers in buckets 1 to 3 saved into each bucket's "Core literature pdf" folder (for example Africa Health Check, Global MMLU, Contextualized Evaluations, LLMs are not WEIRD, AfriMedQA, Measuring What Matters, Judging LLM-as-a-Judge).</p>`,
+ src:"Literature Review/Existing Literature/*/Core literature pdf/"},
+{id:"s23",date:"2026-11-30",d:"30 Nov",phase:"This week",turn:true,t:"Ethics Draft 2, DPO and expert contacted, US selection under way, severity direction set",ch:["ethics","data","method"],
+ body:`<ul><li><b>Draft 2 of the ethics note:</b> withdrawal date 28 February 2027 in both places; online interviews recorded on university Zoom, in-person on your phone, files moved to university storage and deleted from Zoom or phone the same day; transcription by local script and/or Word dictation if the university approves it; all personal data deleted after the defence, no later than June 2027; DPO in the sign-off table.</li><li>Email sent to the Data Protection Officer (dpo@tuni.fi), cc the three supervisors, with six questions: storage, recording, transcription tools, privacy notice, survey tool for non-EU participants, retention.</li><li>Email sent to a Nigerian health professional (after a LinkedIn request with no reply).</li><li><b>US selection criteria</b> written in two layers: automatic filter (first message, English, US, 25 to 600 characters, finance or health, not writing or coursework or coding, not toxic, not duplicate, advice-seeking) and manual checks (personal and actionable; answer depends on country; fits one cell; has a Nigerian counterpart; stands alone; variety). The filter script is running on the 4.8M files.</li><li><b>Severity direction:</b> health uses the AHRQ Common Formats harm scale applied to potential harm (precedent: Med-PaLM, Singhal et al. 2023), with Hose et al. (2025) as the generative-AI bridge; finance has no established graded scale for advice, so a matching three-level scale (size of loss, reversibility, legal exposure) is adapted from Filabi et al. (2026), Zheng et al. (2025) and consumer-protection rules, validated by the finance expert.</li></ul>`,
+ ai:"Claude edited the note, drafted both emails, wrote filter_wildchat_us.py and the severity shortlist.",src:"Drafts/Data Protection and Ethics Note (Draft 2).docx; WildChat/filter_wildchat_us.py"}
+];
+const AHEAD=[
+["now","Review the US candidates (US control candidates.xlsx) and pick 10 per cell; write 3 matched US/Nigerian pairs for Pedro","2026-12-02"],
+["by 3 Dec","Severity one-page justification once the four PDFs are in bucket 6 (Williams 2015, Hose 2025, Filabi 2026, Singhal 2023)","2026-12-03"],
+["by 4 Dec","Open decisions with a recommendation each; API cost estimate; book the finance expert","2026-12-04"],
+["by 6 Dec","State-of-the-art outline from the core papers","2026-12-06"],
+["7 Dec","Send Pedro the pack: state of the art, timeline, work plan, open decisions, US criteria, 3 pairs, ethics note","2026-12-07"],
+["9 Dec","Meeting with Pedro: settle open decisions, conference paper, second supervisor","2026-12-09"],
+["Dec","Codebook v1, LLM-judge prompt, pilot on about 20 prompts; first expert consultation; freeze prompt set","2026-12-15"],
+["18 Dec","Literature review chapter, version 1","2026-12-18"],
+["Jan","Phase 3: run 540 responses, re-prompt ladder, stability subset; recruit interviewees","2027-01-20"],
+["Feb","Interviews and survey; judge calibration, coding, kappa; optional conference paper by 24 Feb","2027-02-15"],
+["31 Mar","Full draft to supervisors","2027-03-31"],
+["13 Apr","Final title in Estonian and English","2027-04-13"],
+["27 Apr","Submission","2027-04-27"],
+["17–21 May","Defence","2027-05-19"]];
+
+const log=document.getElementById('log');
+let lastPhase='';
+log.innerHTML=E.map(e=>{
+ const ph=e.phase!==lastPhase?`<div class="phase">${e.phase}</div>`:'';lastPhase=e.phase;
+ return ph+`<article class="entry${e.turn?' turn':''}" id="${e.id}" data-ch="${e.ch.join(' ')}"><div class="d">${e.d}<small>${e.turn?'Turning point':'Done'}</small></div><div><h3>${e.t}</h3>${e.body}${e.why?`<div class="why"><b>Why it matters.</b> ${e.why}</div>`:''}<div class="meta">${e.ch.map(c=>`<span class="tag">${CH[c]}</span>`).join('')}</div>${e.ai?`<div class="meta">With Claude: ${e.ai}</div>`:''}${e.src?`<div class="meta src">Files: <code>${e.src}</code></div>`:''}</div></article>`}).join('');
+
+document.getElementById('aheadList').innerHTML=AHEAD.map(a=>`<li><span class="when">${a[0]}</span> ${a[1]}</li>`).join('');
+
+const keys=Object.keys(CH);
+const nav=document.getElementById('filters');
+nav.innerHTML=`<button type="button" data-f="all" aria-pressed="true">All entries</button>`+keys.map(k=>`<button type="button" data-f="${k}" aria-pressed="false">${CH[k]}</button>`).join('')+`<button type="button" data-f="ahead" aria-pressed="false">Still ahead</button><button type="button" data-f="map" aria-pressed="false">Chapter map</button>`;
+const mark=el=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===el));const l=el.offsetLeft-nav.offsetLeft,r=l+el.offsetWidth;if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:Math.max(0,l-16),behavior:'auto'})};
+const done=document.getElementById('doneSec'),ahead=document.getElementById('ahead'),cmap=document.getElementById('map');
+const show=f=>{
+ const sec=f==='ahead'?'ahead':f==='map'?'map':'log';
+ done.hidden=sec!=='log'&&f!=='all';ahead.hidden=!(sec==='ahead'||f==='all');cmap.hidden=!(sec==='map'||f==='all');
+ if(sec==='log'){document.querySelectorAll('.entry').forEach(a=>{a.hidden=!(f==='all'||a.dataset.ch.split(' ').includes(f))});
+  document.querySelectorAll('.phase').forEach(p=>{let n=p.nextElementSibling,vis=false;while(n&&!n.classList.contains('phase')){if(!n.hidden)vis=true;n=n.nextElementSibling}p.hidden=!vis});
+  setCount(f)}
+};
+nav.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;mark(b);show(b.dataset.f);
+ const target=b.dataset.f==='ahead'?ahead:b.dataset.f==='map'?cmap:done;target.scrollIntoView({block:'start'})});
+function setCount(f){const n=document.querySelectorAll('.entry:not([hidden])').length;document.getElementById('count').textContent=f==='all'?`Showing all ${n} entries, plus what is still ahead and the chapter map below.`:`Showing ${n} of ${E.length} entries that feed: ${CH[f]}.`}
+setCount('all');
+
+
+const map=document.getElementById('chapterMap');
+map.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;mark(nav.querySelector('button[data-f=all]'));show('all')});
+map.innerHTML=keys.map(k=>{const items=E.filter(e=>e.ch.includes(k));return `<div><h3>${CH[k]}</h3><ul>${items.map(e=>`<li><a href="#${e.id}">${e.d}</a>: ${e.t}</li>`).join('')}</ul></div>`}).join('');
+
+const s=document.getElementById('line');
+const t0=Date.parse('2026-09-28'),t1=Date.parse('2027-05-24'),today=Date.parse('2026-11-30');
+const months=[['2026-10-01','Oct'],['2026-11-01','Nov'],['2026-12-01','Dec'],['2027-01-01','Jan'],['2027-02-01','Feb'],['2027-03-01','Mar'],['2027-04-01','Apr'],['2027-05-01','May']];
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pad=14,y=H*0.52;
+ const x=d=>pad+(Date.parse(d)-t0)/(t1-t0)*(W-2*pad);
+ const small=W<520;let h='';
+ h+=`<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="#2c4a6b" stroke-width="6" stroke-linecap="round"/>`;
+ h+=`<line x1="${pad}" y1="${y}" x2="${x('2026-11-30')}" y2="${y}" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round"/>`;
+ months.forEach(m=>{const X=x(m[0]);h+=`<line x1="${X}" y1="${y+12}" x2="${X}" y2="${y+20}" stroke="#5f7f9f"/><text x="${X+3}" y="${y+36}" fill="#9fb6cc" font-size="12">${m[1]}</text>`});
+ AHEAD.forEach(a=>{h+=`<circle cx="${x(a[2])}" cy="${y}" r="6" fill="#0a2540" stroke="#c9d8e8" stroke-width="2"><title>${a[0]}: ${a[1]}</title></circle>`});
+ const seen={};
+ E.forEach(e=>{const X=x(e.date);const k=Math.round(X/6);const off=(seen[k]=(seen[k]||0)+1)-1;const cy=y-off*13;
+  h+=`<a href="#${e.id}"><circle cx="${X}" cy="${cy}" r="${e.turn?7:5.5}" fill="${e.turn?'#ff5c8a':'#8fd3ff'}" stroke="#0a2540" stroke-width="1.5"><title>${e.d}: ${e.t}</title></circle></a>`});
+ const T=x('2026-11-30');h+=`<line x1="${T}" y1="${y-78}" x2="${T}" y2="${y-10}" stroke="#fff" stroke-dasharray="3 3"/><text x="${T+5}" y="${y-68}" fill="#fff" font-size="13">today, 30 Nov</text>`;
+ if(!small){[['2026-12-09','9 Dec meeting','start'],['2027-04-27','submit 27 Apr','middle']].forEach(m=>{const X=x(m[0])+(m[2]==='start'?6:0);h+=`<text x="${X}" y="${y-18}" fill="#c9d8e8" font-size="12" text-anchor="${m[2]}">${m[1]}</text>`});
+  h+=`<text x="${x('2026-09-30')}" y="${y+56}" fill="#c9d8e8" font-size="12">proposal review 30 Sep</text>`;
+  h+=`<text x="${x('2027-05-19')}" y="${y+56}" fill="#c9d8e8" font-size="12" text-anchor="end">defence 17–21 May</text>`}
+ s.innerHTML=h};
+const ro=new ResizeObserver(draw);ro.observe(s);
+s.addEventListener('click',ev=>{if(ev.target.closest('a')){mark(nav.querySelector('button[data-f=all]'));show('all')}});
+}
+</script>
+</body>
+</html>
